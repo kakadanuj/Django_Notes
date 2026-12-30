@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Choose Your Product</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { margin: 0; padding: 32px 16px; background: #FF9FC7; color: #36415A; font-family: Arial, sans-serif; }
+        h1 { margin: 0 0 28px; text-align: center; font-size: 2rem; }
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 50px;
+            width: 100%;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+        .product-card {
+            overflow: hidden;
+            padding-bottom: 20px;
+            background: #F29191;
+            border: 1px solid #3E0F8D;
+            border-radius: 14px;
+            box-shadow: 0 5px 18px rgba(28, 39, 50, 0.08);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .product-card:hover { transform: translateY(-5px); box-shadow: 0 12px 26px rgba(28, 39, 50, 0.14); }
+        .product-image { display: block; width: 100%; height: 210px; object-fit: cover; background: #FFCB56; }
+        .product-name { margin: 18px 18px 8px; font-size: 1.2rem; }
+        .product-price, .product-quantity { margin: 8px 18px; color: #5b6573; }
+        .product-price { color: #16794b; font-size: 1.1rem; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h1>Choose Your Product</h1>
+    <div class="product-grid">
+    {% for product in products %}
+        <article class="product-card">
+            {% if product.image %}
+                <img class="product-image" src="{{ product.image.url }}" alt="{{ product.product_name }}">
+            {% endif %}
+
+            <h2 class="product-name">{{ product.product_name }}</h2>
+            <p class="product-price">Price: ${{ product.price }}</p>
+            <p class="product-quantity">Quantity: {{ product.quantity }}</p>
+        </article>
+    {% empty %}
+        <p>No products are available.</p>
+    {% endfor %}
+    </div>
+</body>
+</html>

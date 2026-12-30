@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Intern List</title>
+    <style>
+        body { font-family: Arial, Helvetica, sans-serif; margin: 30px; }
+        table { border-collapse: collapse; margin-top: 24px; }
+        th, td { border: 1px solid #333; padding: 6px 12px; }
+        .errorlist { color: #b00020; margin: 0; padding-left: 18px; }
+    </style>
+</head>
+<body>
+    <h2>Add Intern</h2>
+    <form method="POST" action="{% url 'intern_list' %}">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Add Intern</button>
+    </form>
+
+    <table>
+        <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Department</th>
+            <th>Start Date</th>
+            <th>End Date</th>
+        </tr>
+        {% for intern in interns %}
+        <tr>
+            <td>{{ intern.name }}</td>
+            <td>{{ intern.email }}</td>
+            <td>{{ intern.phone }}</td>
+            <td>{{ intern.department }}</td>
+            <td>{{ intern.start_date }}</td>
+            <td>{{ intern.end_date }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>

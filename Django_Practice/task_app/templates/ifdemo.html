@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>If Demo</title>
+</head>
+<body>
+    <div>
+        {% if data.age > 18 %}
+            <h2>eligible for login</h2>
+
+            {% if data.age > 20 %}
+                <h1>user age is greater than 20</h1>
+            {% else %}
+                <h1>age is 20 or less</h1>
+            {% endif %}
+
+        {% else %}
+            <h2>user is not eligible</h2>
+        {% endif %}
+
+        {# DTL comment: Django does not run anything written here #}
+        {% if data.name == "rohan" %}
+            <h1>{{ data.name }} user is valid</h1>
+        {% else %}
+            <h1>{{ data.name }} user is not valid</h1>
+        {% endif %}
+    </div>
+</body>
+</html>
